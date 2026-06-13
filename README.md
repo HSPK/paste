@@ -9,4 +9,4 @@ Usage:
 uv run python paste.py
 ```
 
-Copy the text first, run the script, then click the target input field within 3 seconds.
+Copy the text first, run the script, check the estimated typing time, then click the target input field within 3 seconds.

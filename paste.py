@@ -7,6 +7,22 @@ import pyperclip
 
 DELAY = 3
 INTERVAL = 0.01
+NEWLINE_SECONDS = 0.1
+
+
+def format_seconds(seconds: float) -> str:
+    if seconds < 60:
+        return f"{seconds:.1f} seconds"
+
+    minutes, remaining_seconds = divmod(round(seconds), 60)
+    return f"{minutes}m {remaining_seconds}s"
+
+
+def estimate_typing_seconds(text: str) -> float:
+    normalized_text = text.replace("\r\n", "\n").replace("\r", "\n")
+    newline_count = normalized_text.count("\n")
+    char_count = len(normalized_text) - newline_count
+    return char_count * INTERVAL + newline_count * NEWLINE_SECONDS
 
 
 def type_text(text: str) -> None:
@@ -30,7 +46,9 @@ def main() -> None:
         raise ValueError("Clipboard text must be English/ASCII for pyautogui.write().")
 
     line_count = text.replace("\r\n", "\n").replace("\r", "\n").count("\n") + 1
+    estimated_seconds = estimate_typing_seconds(text)
     print(f"Clipboard loaded: {len(text)} characters, {line_count} lines.")
+    print(f"Estimated typing time: {format_seconds(estimated_seconds)}.")
     print(f"Click the target input field within {DELAY} seconds.")
     time.sleep(DELAY)
     print("Typing now...")
