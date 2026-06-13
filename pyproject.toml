@@ -1,0 +1,10 @@
+[project]
+name = "paste"
+version = "0.1.0"
+description = "Type clipboard text into the active input field with PyAutoGUI"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "pyautogui>=0.9.54",
+    "pyperclip>=1.11.0",
+]
